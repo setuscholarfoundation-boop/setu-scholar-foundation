@@ -3,550 +3,331 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Setu Scholar Foundation | Empowering Underprivileged Scholars in India</title>
-  <meta name="description" content="Setu Scholar Foundation bridges underprivileged students in New Delhi to quality education, STEM mentorship, and school supplies. Sponsor a scholar today." />
-  <meta name="keywords" content="Setu Scholar Foundation, donate education India, NGO New Delhi, sponsor a student India, CSR education partner" />
+  <title>Setu Scholar Foundation | Educate • Empower • Elevate</title>
+  <meta name="description" content="Setu Scholar Foundation bridges the educational gap for underprivileged children in New Delhi through free mentorship, school supplies, and community learning." />
+  <meta name="keywords" content="Setu Scholar Foundation, NGO New Delhi, sponsor a student India, CSR education partner, donate school supplies" />
   <meta name="google-site-verification" content="teQKQoPx19jzTAJFIrTrszhqgrLcNk7kONbrI3iOv8o" />
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   
-  <!-- Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            forest: '#143628',
-            forestMid: '#1F4E3B',
-            gold: '#D97706',
-            goldHover: '#B45309',
-            cream: '#FAF9F6',
-            sand: '#F3F0E8',
-            ink: '#18181B'
-          },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0B2545',
+            forest: '#1B4332',
+            forestMid: '#2D6A4F',
+            saffron: '#F59E0B',
+            cream: '#FAF7F0',
           }
         }
       }
     }
   </script>
-
-  <!-- Structured Data for Google Rich Results -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "NGO",
-    "name": "Setu Scholar Foundation",
-    "description": "Grassroots non-profit educational initiative in New Delhi bridging underprivileged students to quality learning, STEM coaching, and school supplies.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "New Delhi",
-      "addressRegion": "Delhi",
-      "addressCountry": "IN"
-    },
-    "founders": [
-      { "@type": "Person", "name": "Santosh Yadav" },
-      { "@type": "Person", "name": "Shivam Shah" }
-    ],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+91-8882794402",
-      "email": "setuscholarfoundation@gmail.com",
-      "contactType": "Donor & CSR Desk"
-    }
-  }
-  </script>
 </head>
-<body class="bg-cream text-ink font-sans antialiased selection:bg-forest selection:text-white">
+<body class="bg-cream text-slate-800 font-sans antialiased">
 
-  <!-- Top Credibility Bar -->
-  <div class="bg-forest text-emerald-50 text-xs py-2.5 px-4 border-b border-white/10">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
-      <span>100% Direct-to-Classroom Impact &bull; New Delhi, India</span>
-      <span class="text-amber-300 font-medium">Direct Donor Desk: +91 8882794402 / +91 9310273849</span>
-    </div>
-  </div>
-
-  <!-- Sticky Glass Navigation -->
-  <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-forest to-forestMid text-white flex items-center justify-center font-display font-extrabold text-xl shadow-sm">
-          S
-        </div>
-        <div>
-          <span class="font-display font-extrabold text-lg text-forest tracking-tight block leading-none">Setu Scholar</span>
-          <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-bold">Foundation</span>
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-amber-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <img src="Setu Scholar Foundation Logo.png" alt="Setu Scholar Foundation Logo" class="h-14 w-auto object-contain rounded-lg shadow-sm bg-[#FAF7F0]" />
+        <div class="hidden sm:block">
+          <span class="block font-display font-extrabold text-navy text-lg leading-tight">Setu Scholar Foundation</span>
+          <span class="block text-xs font-semibold tracking-wider text-amber-700 uppercase">Educate • Empower • Elevate</span>
         </div>
       </a>
-
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-700">
-        <a href="#impact" class="hover:text-forest transition">Impact</a>
-        <a href="#stories" class="hover:text-forest transition">Our Scholars</a>
-        <a href="#sponsor" class="hover:text-forest transition">Sponsor a Scholar</a>
-        <a href="#transparency" class="hover:text-forest transition">Transparency</a>
-        <a href="#leadership" class="hover:text-forest transition">Founders</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-navy">
+        <a href="#mission" class="hover:text-forestMid transition">Our Mission</a>
+        <a href="#impact" class="hover:text-forestMid transition">Impact</a>
+        <a href="#sponsor" class="hover:text-forestMid transition">Sponsor in ₹</a>
+        <a href="#contact" class="px-4 py-2 rounded-lg bg-forest text-white hover:bg-forestMid transition">Send Sponsorship</a>
       </nav>
-
-      <a href="#sponsor" class="bg-gold hover:bg-goldHover text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition transform hover:-translate-y-0.5">
-        Sponsor Now
-      </a>
+      <a href="#sponsor" class="md:hidden px-4 py-2 rounded-lg bg-forest text-white text-sm font-semibold">Sponsor Now</a>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="relative overflow-hidden py-16 sm:py-24 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/5 border border-forest/15 text-forest text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-          Grassroots Education Bridge &bull; India &amp; Global Supporters
-        </div>
-        
-        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-stone-900 leading-[1.1] tracking-tight">
-          Every Child Deserves a <span class="text-forest underline decoration-gold/60 decoration-4 underline-offset-4">Bridge</span> to a Brighter Future.
+  <section class="py-14 sm:py-20 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold tracking-wide uppercase mb-4">
+          New Delhi Grassroots Education Initiative
+        </span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-navy leading-tight mb-5">
+          Building a Bridge to Quality Education for Every Child
         </h1>
-        
-        <p class="text-lg text-stone-600 leading-relaxed max-w-2xl">
-          <strong>Setu Scholar Foundation</strong> provides free daily academic coaching, STEM foundations, and complete school kits to underprivileged students in New Delhi—turning raw potential into lifelong opportunity.
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-7">
+          Setu Scholar Foundation provides free daily mentorship, foundational STEM &amp; language learning, and essential school kits to underserved children in New Delhi—so financial hardship never stops a student from learning.
         </p>
-
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#sponsor" class="bg-forest hover:bg-forestMid text-white font-semibold px-7 py-4 rounded-xl shadow-md transition">
-            Sponsor a Scholar's Year &rarr;
+        <div class="flex flex-wrap gap-4">
+          <a href="#sponsor" class="px-6 py-3.5 rounded-xl bg-forest text-white font-semibold hover:bg-forestMid transition shadow-sm">
+            Sponsor a Student (₹)
           </a>
-          <a href="#transparency" class="bg-white hover:bg-sand text-stone-800 border border-stone-300 font-semibold px-6 py-4 rounded-xl transition">
-            See How Funds Work
+          <a href="#mission" class="px-6 py-3.5 rounded-xl border-2 border-navy text-navy font-semibold hover:bg-navy hover:text-white transition">
+            Learn How We Work
           </a>
         </div>
-
-        <!-- Trust Badges -->
-        <div class="pt-4 flex flex-wrap items-center gap-6 text-xs text-stone-500 font-medium">
-          <span class="flex items-center gap-1.5"><span class="text-forest font-bold text-base">&#10003;</span> Verified Photo &amp; Attendance Updates</span>
-          <span class="flex items-center gap-1.5"><span class="text-forest font-bold text-base">&#10003;</span> Zero-Waste Material Sponsorship</span>
-        </div>
       </div>
-
-      <!-- High-Contrast Donor Impact Card -->
-      <div class="lg:col-span-5">
-        <div class="bg-white rounded-3xl border border-stone-200/90 p-7 sm:p-8 shadow-xl shadow-stone-900/5 space-y-6">
-          <div class="flex items-center justify-between border-b border-stone-100 pb-4">
-            <div>
-              <p class="text-[11px] uppercase tracking-widest text-gold font-bold">2026 Cohort Dashboard</p>
-              <h2 class="font-display font-bold text-xl text-stone-900">New Delhi Learning Center</h2>
-            </div>
-            <span class="px-3 py-1 bg-emerald-50 text-forest text-xs font-bold rounded-full border border-emerald-200">In Session</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl bg-sand/70 border border-stone-200/60">
-              <p class="font-display font-extrabold text-3xl text-forest">20+</p>
-              <p class="text-xs font-medium text-stone-600 mt-1">Underprivileged Scholars Enrolled</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-sand/70 border border-stone-200/60">
-              <p class="font-display font-extrabold text-3xl text-gold">100%</p>
-              <p class="text-xs font-medium text-stone-600 mt-1">Scholarship &amp; Free Books</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-sand/70 border border-stone-200/60">
-              <p class="font-display font-extrabold text-3xl text-forest">6 Days</p>
-              <p class="text-xs font-medium text-stone-600 mt-1">Daily Structured Mentorship</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-sand/70 border border-stone-200/60">
-              <p class="font-display font-extrabold text-3xl text-gold">1:10</p>
-              <p class="text-xs font-medium text-stone-600 mt-1">Personal Mentor Ratio</p>
-            </div>
-          </div>
-
-          <!-- Progress Goal Bar -->
-          <div class="p-4 rounded-2xl bg-forest text-white space-y-2.5">
-            <div class="flex justify-between text-xs font-semibold">
-              <span>2026–27 Annual Learning Kit Goal</span>
-              <span class="text-amber-300">25 Scholars Target</span>
-            </div>
-            <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
-              <div class="bg-gold h-full rounded-full" style="width: 68%;"></div>
-            </div>
-            <p class="text-[11px] text-emerald-100">
-              Help us equip our next batch with full-year notebooks, school bags, STEM workbooks, and solar study lamps.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Impact Pillars -->
-  <section id="impact" class="py-18 py-20 bg-white border-y border-stone-200 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <p class="text-xs uppercase tracking-widest text-gold font-bold">Our Model</p>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-stone-900 mt-2">Why Donors Trust Setu Scholar Foundation</h2>
-        <p class="text-stone-600 mt-3 text-sm sm:text-base">
-          <em>Setu</em> means <strong>Bridge</strong>. We remove the exact barriers—lack of books, quiet study guidance, and English/STEM confidence—that hold bright low-income students back.
+      <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-amber-100 flex flex-col items-center text-center">
+        <img src="Setu Scholar Foundation Logo.png" alt="Setu Scholar Foundation Official Emblem" class="w-full max-w-sm h-auto object-contain rounded-xl mb-4" />
+        <p class="text-sm text-slate-600">
+          Direct community classrooms in New Delhi • 100% transparent student support
         </p>
       </div>
-
-      <div class="grid md:grid-cols-3 gap-7">
-        <div class="p-7 rounded-2xl bg-cream border border-stone-200/80 hover:border-forest/40 transition">
-          <div class="w-11 h-11 rounded-xl bg-forest text-white font-display font-bold flex items-center justify-center mb-5">01</div>
-          <h3 class="font-display font-bold text-xl text-stone-900">Daily Academic Mastery</h3>
-          <p class="text-sm text-stone-600 mt-2.5 leading-relaxed">
-            Small-group daily classes in Mathematics, Science, English literacy, and foundational reasoning led directly by engineering undergraduates and dedicated mentors.
-          </p>
-        </div>
-
-        <div class="p-7 rounded-2xl bg-cream border border-stone-200/80 hover:border-forest/40 transition">
-          <div class="w-11 h-11 rounded-xl bg-gold text-white font-display font-bold flex items-center justify-center mb-5">02</div>
-          <h3 class="font-display font-bold text-xl text-stone-900">Complete School Readiness</h3>
-          <p class="text-sm text-stone-600 mt-2.5 leading-relaxed">
-            Every scholar receives notebooks, stationery sets, school bags, and exam guides—ensuring families never have to choose between household essentials and a child's education.
-          </p>
-        </div>
-
-        <div class="p-7 rounded-2xl bg-cream border border-stone-200/80 hover:border-forest/40 transition">
-          <div class="w-11 h-11 rounded-xl bg-forestMid text-white font-display font-bold flex items-center justify-center mb-5">03</div>
-          <h3 class="font-display font-bold text-xl text-stone-900">100% Donor Accountability</h3>
-          <p class="text-sm text-stone-600 mt-2.5 leading-relaxed">
-            Sponsors receive direct distribution receipts, batch progress updates, and optional live video interactions with our New Delhi classroom.
-          </p>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Scholar Stories / Classroom Snapshot -->
-  <section id="stories" class="py-20 px-4 sm:px-6 bg-sand/50">
-    <div class="max-w-6xl mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-        <div>
-          <p class="text-xs uppercase tracking-widest text-forest font-bold">On The Ground in Delhi</p>
-          <h2 class="font-display font-extrabold text-3xl text-stone-900 mt-2">Real Classrooms. Measurable Progress.</h2>
-        </div>
-        <p class="text-sm text-stone-600 max-w-md">
-          What began as an open-air community class in Delhi now mentors 20+ determined students every single evening.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
-          <span class="text-xs font-bold text-gold uppercase">Primary Cohort (Classes 1–5)</span>
-          <h3 class="font-display font-bold text-lg text-stone-900 mt-2">Foundational Reading &amp; Numeracy</h3>
-          <p class="text-sm text-stone-600 mt-2 leading-relaxed">
-            Helping first-generation schoolgoers build fluency in English phonics, Hindi reading, and core arithmetic before learning gaps widen.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
-          <span class="text-xs font-bold text-forest uppercase">Middle Cohort (Classes 6–8)</span>
-          <h3 class="font-display font-bold text-lg text-stone-900 mt-2">STEM &amp; Digital Curiosity</h3>
-          <p class="text-sm text-stone-600 mt-2 leading-relaxed">
-            Hands-on science concepts, structured mathematics problem-solving, and early exposure to computers and technology.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
-          <span class="text-xs font-bold text-gold uppercase">Family &amp; Retention</span>
-          <h3 class="font-display font-bold text-lg text-stone-900 mt-2">Zero-Dropout Parent Partnerships</h3>
-          <p class="text-sm text-stone-600 mt-2 leading-relaxed">
-            Monthly parent check-ins and free stationery kits keep attendance consistently above 90% throughout the school year.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Donor & Sponsor Section (High-Converting Tiers + Interactive Pledge) -->
-  <section id="sponsor" class="py-20 bg-forest text-white px-4 sm:px-6">
+  <!-- Mission & Impact -->
+  <section id="mission" class="py-14 bg-white border-y border-amber-100 px-4 sm:px-6">
     <div class="max-w-6xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <p class="text-xs uppercase tracking-widest text-amber-300 font-bold">Make a High-Impact Contribution</p>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2">Choose How You Want to Empower a Scholar</h2>
-        <p class="text-emerald-100 mt-3 text-sm sm:text-base">
-          Sponsor educational kits directly or partner with us for classroom infrastructure and Corporate CSR initiatives.
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-navy mb-3">Why Setu Scholar Foundation?</h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          "Setu" means bridge. We connect dedicated student mentors, everyday supporters, and CSR partners directly with learners who need notebooks, guidance, and consistent academic support.
+        </p>
+      </div>
+      <div id="impact" class="grid sm:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-cream border border-amber-100">
+          <p class="text-3xl font-display font-extrabold text-forest mb-1">20+ Students</p>
+          <p class="font-semibold text-navy mb-2">Active Daily Learners</p>
+          <p class="text-sm text-slate-600">Hands-on evening classes covering Mathematics, English, Science, and digital literacy.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-cream border border-amber-100">
+          <p class="text-3xl font-display font-extrabold text-amber-600 mb-1">₹925 / Month</p>
+          <p class="font-semibold text-navy mb-2">Complete Study Kit</p>
+          <p class="text-sm text-slate-600">Covers notebooks, stationery, geometry tools, and practice worksheets for one child.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-cream border border-amber-100">
+          <p class="text-3xl font-display font-extrabold text-navy mb-1">Direct Impact</p>
+          <p class="font-semibold text-navy mb-2">Zero Middlemen</p>
+          <p class="text-sm text-slate-600">Every rupee and in-kind supply goes straight to classroom materials and student welfare.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsorship Tiers & Calculator in INR -->
+  <section id="sponsor" class="py-16 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-4">
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-navy mb-3">Sponsor a Student or Classroom</h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          All sponsorship values are converted to Indian Rupees (₹) at the current exchange rate of <strong>$1 USD = ₹92.39</strong>. Select a tier below to pre-fill your sponsorship form.
         </p>
       </div>
 
-      <!-- Quick-Select Impact Tiers -->
-      <div class="grid sm:grid-cols-3 gap-5 mb-12">
-        <button type="button" onclick="selectTier(3, 'Starter Scholar Kit (3 Students)')" class="text-left p-6 rounded-2xl bg-forestMid/80 hover:bg-forestMid border border-white/15 hover:border-amber-400 transition group">
-          <div class="flex justify-between items-center">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Tier 01</span>
-            <span class="text-xs bg-white/10 px-2.5 py-0.5 rounded-full">3 Scholars</span>
-          </div>
-          <p class="font-display font-extrabold text-2xl mt-3">₹1,050 <span class="text-sm font-normal text-emerald-200">/ ~$13 USD</span></p>
-          <p class="text-sm font-semibold mt-1">Term Stationery &amp; Notebook Pack</p>
-          <p class="text-xs text-emerald-100/80 mt-2">Equips 3 students with ruled notebooks, geometry sets, pens, and practice workbooks.</p>
-        </button>
-
-        <button type="button" onclick="selectTier(10, 'Classroom Batch Sponsor (10 Students)')" class="text-left p-6 rounded-2xl bg-white text-ink border-2 border-gold shadow-xl relative transform sm:-translate-y-1">
-          <span class="absolute -top-3 right-5 bg-gold text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Most Popular</span>
-          <div class="flex justify-between items-center">
-            <span class="text-xs font-bold uppercase tracking-wider text-gold">Tier 02</span>
-            <span class="text-xs bg-emerald-100 text-forest font-semibold px-2.5 py-0.5 rounded-full">10 Scholars</span>
-          </div>
-          <p class="font-display font-extrabold text-2xl text-forest mt-3">₹3,500 <span class="text-sm font-normal text-stone-500">/ ~$42 USD</span></p>
-          <p class="text-sm font-semibold text-stone-900 mt-1">Half-Center Complete Supply Sponsorship</p>
-          <p class="text-xs text-stone-600 mt-2">Provides full learning kits, school bags, and reference books for 10 students.</p>
-        </button>
-
-        <button type="button" onclick="selectTier(25, 'Full Learning Center Patron (25 Students)')" class="text-left p-6 rounded-2xl bg-forestMid/80 hover:bg-forestMid border border-white/15 hover:border-amber-400 transition">
-          <div class="flex justify-between items-center">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Tier 03 &bull; CSR</span>
-            <span class="text-xs bg-white/10 px-2.5 py-0.5 rounded-full">25 Scholars</span>
-          </div>
-          <p class="font-display font-extrabold text-2xl mt-3">₹8,750 <span class="text-sm font-normal text-emerald-200">/ ~$105 USD</span></p>
-          <p class="text-sm font-semibold mt-1">Full Learning Center Patron</p>
-          <p class="text-xs text-emerald-100/80 mt-2">Sponsors kits, whiteboards, and solar study lamps for our entire active cohort.</p>
-        </button>
-      </div>
-
-      <!-- Interactive Pledge & CSR Form Box -->
-      <div class="bg-white text-ink rounded-3xl p-6 sm:p-10 shadow-2xl grid lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-6 space-y-5">
-          <span class="text-xs font-bold uppercase tracking-wider text-gold">Custom Sponsorship Calculator</span>
-          <h3 class="font-display font-bold text-2xl text-stone-900">Customize Your Scholar Support</h3>
-          <p class="text-sm text-stone-600 leading-relaxed">
-            Adjust the slider below to pledge educational kits or connect with our founders for Corporate CSR &amp; international donor partnerships.
-          </p>
-
-          <div class="space-y-2 pt-1">
-            <div class="flex justify-between text-sm font-semibold">
-              <span>Scholars Supported:</span>
-              <span class="text-forest"><span id="kitCount">10</span> Students</span>
+      <!-- 3 Sponsorship Tiers -->
+      <div class="grid md:grid-cols-3 gap-6 mt-10 mb-12">
+        <!-- Tier 1 ($10 -> ₹924) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-forestMid">Monthly Stationery Kit</span>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-3xl font-display font-extrabold text-navy">₹924</span>
+              <span class="text-xs text-slate-500">($10 USD eq.)</span>
             </div>
-            <input type="range" id="kitRange" min="1" max="50" value="10" oninput="updatePledge()" class="w-full accent-forest cursor-pointer h-2 bg-stone-200 rounded-lg" />
-            <div class="flex justify-between text-xs text-stone-400">
-              <span>1 Scholar</span>
-              <span>25 Scholars</span>
-              <span>50 Scholars</span>
-            </div>
+            <p class="text-sm text-slate-600 mt-3">Provides a full month of notebooks, pens, pencils, and worksheets for 1 student.</p>
           </div>
-
-          <div class="p-5 rounded-2xl bg-sand border border-stone-200 space-y-2.5">
-            <div class="flex justify-between text-sm">
-              <span class="text-stone-600">Estimated Material Value (India):</span>
-              <span class="font-display font-bold text-forest text-base">₹<span id="inrEst">3,500</span></span>
-            </div>
-            <div class="flex justify-between text-sm">
-              <span class="text-stone-600">Approximate International Equivalent:</span>
-              <span class="font-display font-bold text-gold text-base">~$<span id="usdEst">42</span> USD</span>
-            </div>
-            <p class="text-xs text-stone-500 pt-2 border-t border-stone-200/80">
-              *Currently accepting direct in-kind supply deliveries and sponsor pledges while completing formal Public Charitable Trust &amp; 80G registration.
-            </p>
-          </div>
+          <button type="button" onclick="selectSponsorship('Monthly Stationery Kit (₹924)', 924)" class="mt-6 w-full py-2.5 px-4 rounded-xl border-2 border-forest text-forest font-semibold hover:bg-forest hover:text-white transition">
+            Select ₹924 Tier
+          </button>
         </div>
 
-        <form onsubmit="handlePledgeSubmit(event)" class="lg:col-span-6 space-y-4 bg-cream p-6 rounded-2xl border border-stone-200">
-          <h4 class="font-display font-bold text-lg text-stone-900">Connect With Our Founder Desk</h4>
+        <!-- Tier 2 ($25 -> ₹2,310) -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-amber-500 shadow-md flex flex-col justify-between relative">
+          <span class="absolute -top-3 right-5 bg-amber-500 text-white text-xs font-bold px-3 py-0.5 rounded-full">Most Popular</span>
           <div>
-            <label class="block text-xs font-semibold uppercase text-stone-500 mb-1">Full Name / Company Name</label>
-            <input type="text" id="donorName" required placeholder="e.g., Ananya Sharma / Global Tech CSR" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-forest" />
-          </div>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold uppercase text-stone-500 mb-1">Phone / WhatsApp</label>
-              <input type="text" id="donorPhone" required placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-forest" />
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Full Student Scholar</span>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-3xl font-display font-extrabold text-navy">₹2,310</span>
+              <span class="text-xs text-slate-500">($25 USD eq.)</span>
             </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase text-stone-500 mb-1">City &amp; Country</label>
-              <input type="text" id="donorCity" required placeholder="New Delhi / London / NY" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-forest" />
-            </div>
+            <p class="text-sm text-slate-600 mt-3">Supports 1 child's school bag, textbooks, stationery, and weekly nutrition for a month.</p>
           </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-500 mb-1">Support Type</label>
-            <select id="supportType" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-forest">
-              <option value="In-Kind Learning Kits Sponsorship">Sponsor Student Learning Kits (In-Kind)</option>
-              <option value="Corporate CSR Partnership">Corporate CSR / Institutional Partnership</option>
-              <option value="Classroom Equipment (Whiteboards / Books / Solar Lights)">Sponsor Classroom Equipment</option>
-              <option value="Volunteer / Teaching Mentorship">Volunteer / Teaching Support</option>
-            </select>
-          </div>
-          <button type="submit" class="w-full bg-gold hover:bg-goldHover text-white font-semibold py-3.5 rounded-xl shadow-sm transition">
-            Send Sponsorship Inquiry &rarr;
+          <button type="button" onclick="selectSponsorship('Full Student Scholar (₹2,310)', 2310)" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-forest text-white font-semibold hover:bg-forestMid transition">
+            Select ₹2,310 Tier
           </button>
-          <p class="text-[11px] text-center text-stone-500">
-            Or call/WhatsApp directly: <a href="tel:+918882794402" class="text-forest font-semibold underline">+91 8882794402</a> &bull; <a href="tel:+919310273849" class="text-forest font-semibold underline">+91 9310273849</a>
-          </p>
+        </div>
+
+        <!-- Tier 3 ($100 -> ₹9,239) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-navy">Classroom &amp; CSR Partner</span>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span class="text-3xl font-display font-extrabold text-navy">₹9,239</span>
+              <span class="text-xs text-slate-500">($100 USD eq.)</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-3">Equips a full learning batch of 10+ students with whiteboards, books, and learning mats.</p>
+          </div>
+          <button type="button" onclick="selectSponsorship('Classroom & CSR Partner (₹9,239)', 9239)" class="mt-6 w-full py-2.5 px-4 rounded-xl border-2 border-navy text-navy font-semibold hover:bg-navy hover:text-white transition">
+            Select ₹9,239 Tier
+          </button>
+        </div>
+      </div>
+
+      <!-- Sponsorship Submission Form -> Direct to setuscholarfoundation@gmail.com -->
+      <div id="contact" class="max-w-3xl mx-auto bg-white rounded-2xl p-6 sm:p-10 shadow-md border border-amber-100">
+        <h3 class="font-display font-bold text-2xl text-navy mb-2">Submit Your Sponsorship Details</h3>
+        <p class="text-sm text-slate-600 mb-6">
+          Fill in your details below. Every detail you enter is sent directly to <strong>setuscholarfoundation@gmail.com</strong>, and our team will reach out to coordinate your contribution.
+        </p>
+
+        <form id="sponsorshipForm" class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold text-navy mb-1">Full Name *</label>
+              <input type="text" name="Sponsor_Name" required placeholder="e.g., Aarav Sharma" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-navy mb-1">Email Address *</label>
+              <input type="email" name="Email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold text-navy mb-1">Phone / WhatsApp Number *</label>
+              <input type="tel" name="Phone_WhatsApp" required placeholder="+91 98XXXXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-navy mb-1">City / Organization (Optional)</label>
+              <input type="text" name="City_or_Organization" placeholder="e.g., New Delhi / Company Name" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold text-navy mb-1">Sponsorship Type *</label>
+              <select id="sponsorshipType" name="Sponsorship_Type" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-forest">
+                <option value="Full Student Scholar (₹2,310)">Full Student Scholar (₹2,310)</option>
+                <option value="Monthly Stationery Kit (₹924)">Monthly Stationery Kit (₹924)</option>
+                <option value="Classroom & CSR Partner (₹9,239)">Classroom &amp; CSR Partner (₹9,239)</option>
+                <option value="Custom Rupee Contribution">Custom Rupee Contribution</option>
+                <option value="In-Kind Supplies (Books / Bags / Mats)">In-Kind Supplies (Books / Bags / Mats)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-navy mb-1">Sponsorship Amount in ₹ (INR) *</label>
+              <input type="number" id="amountInr" name="Amount_INR" value="2310" min="1" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-forest" />
+              <span id="usdEquivalent" class="block text-xs text-slate-500 mt-1">Approx. $25.00 USD (at ₹92.39 / $1)</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-navy mb-1">Message / Supplies List / Preferred Payment Mode</label>
+            <textarea name="Message" rows="3" placeholder="Mention any specific items you wish to sponsor, preferred UPI/bank transfer option, or questions..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-forest"></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn" class="w-full py-3.5 px-6 rounded-xl bg-forest text-white font-bold text-base hover:bg-forestMid transition shadow-sm">
+            Send Sponsorship Details
+          </button>
+
+          <!-- Confirmation / Error Status Box -->
+          <div id="formStatus" class="hidden p-4 rounded-xl text-sm font-medium"></div>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Fund Transparency Section -->
-  <section id="transparency" class="py-20 bg-white border-b border-stone-200 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-6 space-y-4">
-        <p class="text-xs uppercase tracking-widest text-gold font-bold">Financial Integrity</p>
-        <h2 class="font-display font-extrabold text-3xl text-stone-900">Where Every Contribution Goes</h2>
-        <p class="text-sm text-stone-600 leading-relaxed">
-          Donors give generously when they see clear governance. Setu Scholar Foundation is built with strict program-first discipline—keeping administrative overhead minimal so maximum resources reach students directly.
-        </p>
-        <div class="pt-2 space-y-3 text-sm">
-          <div>
-            <div class="flex justify-between font-semibold mb-1">
-              <span>Direct Student Kits, Books &amp; Classroom Learning</span>
-              <span class="text-forest">85%</span>
-            </div>
-            <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
-              <div class="bg-forest h-full rounded-full" style="width: 85%;"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between font-semibold mb-1">
-              <span>Learning Center Infrastructure &amp; Lighting</span>
-              <span class="text-gold">10%</span>
-            </div>
-            <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
-              <div class="bg-gold h-full rounded-full" style="width: 10%;"></div>
-            </div>
-          </div>
-          <div>
-            <div class="flex justify-between font-semibold mb-1">
-              <span>Documentation, Audit &amp; Compliance</span>
-              <span class="text-stone-600">5%</span>
-            </div>
-            <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
-              <div class="bg-stone-500 h-full rounded-full" style="width: 5%;"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="md:col-span-6 bg-cream p-7 rounded-3xl border border-stone-200 space-y-4">
-        <h3 class="font-display font-bold text-xl text-stone-900">Governance &amp; Registration Roadmap</h3>
-        <ul class="space-y-3 text-sm text-stone-700">
-          <li class="flex gap-3">
-            <span class="text-forest font-bold">&#10003;</span>
-            <span><strong>Active Ground Operations:</strong> Daily evening classes running in New Delhi for 20+ underprivileged students.</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="text-forest font-bold">&#10003;</span>
-            <span><strong>Public Charitable Trust Registration:</strong> Trust Deed &amp; Delhi Sub-Registrar filing underway for formal institutional compliance.</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="text-forest font-bold">&#10003;</span>
-            <span><strong>NGO Darpan &amp; 12A/80G Readiness:</strong> Structured bookkeeping and donor verification from day one to support CSR and international partnerships.</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Founders / Leadership Section -->
-  <section id="leadership" class="py-20 bg-cream px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto">
-      <div class="max-w-2xl mb-12">
-        <p class="text-xs uppercase tracking-widest text-forest font-bold">Leadership</p>
-        <h2 class="font-display font-extrabold text-3xl text-stone-900 mt-2">Led by Committed Student-Educators in Delhi</h2>
-        <p class="text-sm text-stone-600 mt-2">
-          Reach out directly to our founding team for classroom visits, supply drop-offs, or institutional collaborations.
-        </p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 gap-6 max-w-4xl">
-        <div class="bg-white p-7 rounded-2xl border border-stone-200 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-forest text-white font-display font-bold flex items-center justify-center text-lg mb-4">SY</div>
-          <h3 class="font-display font-bold text-xl text-stone-900">Santosh Yadav</h3>
-          <p class="text-xs font-bold uppercase tracking-wider text-gold mt-0.5">Co-Founder &amp; Managing Trustee</p>
-          <p class="text-sm text-stone-600 mt-3 leading-relaxed">
-            Leads academic curriculum design, STEM &amp; mathematics instruction, donor transparency, and strategic partnerships.
-          </p>
-          <div class="mt-4 pt-4 border-t border-stone-100 text-xs text-stone-600 space-y-1">
-            <p>Phone / WhatsApp: <a href="tel:+918882794402" class="text-forest font-semibold">+91 8882794402</a></p>
-            <p>Email: <a href="mailto:setuscholarfoundation@gmail.com" class="text-forest font-semibold">setuscholarfoundation@gmail.com</a></p>
-          </div>
-        </div>
-
-        <div class="bg-white p-7 rounded-2xl border border-stone-200 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-forestMid text-white font-display font-bold flex items-center justify-center text-lg mb-4">SS</div>
-          <h3 class="font-display font-bold text-xl text-stone-900">Shivam Shah</h3>
-          <p class="text-xs font-bold uppercase tracking-wider text-gold mt-0.5">Co-Founder &amp; Operations Lead</p>
-          <p class="text-sm text-stone-600 mt-3 leading-relaxed">
-            Directs daily student mentorship, family engagement, learning kit logistics, and ground operations in New Delhi.
-          </p>
-          <div class="mt-4 pt-4 border-t border-stone-100 text-xs text-stone-600 space-y-1">
-            <p>Phone / WhatsApp: <a href="tel:+919310273849" class="text-forest font-semibold">+91 9310273849</a></p>
-            <p>Email: <a href="mailto:setuscholarfoundation@gmail.com" class="text-forest font-semibold">setuscholarfoundation@gmail.com</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Footer -->
-  <footer class="bg-stone-900 text-stone-300 py-14 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 pb-10 border-b border-stone-800">
-      <div class="space-y-3">
-        <span class="font-display font-bold text-xl text-white block">Setu Scholar Foundation</span>
-        <p class="text-sm text-stone-400 leading-relaxed">
-          Bridging underprivileged students in India to quality education, STEM mentorship, and equal opportunity.
-        </p>
+  <footer class="bg-navy text-slate-200 py-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="Setu Scholar Foundation Logo.png" alt="Setu Scholar Foundation Logo" class="h-12 w-auto object-contain rounded bg-cream p-1" />
+        <div>
+          <p class="font-display font-bold text-white">Setu Scholar Foundation</p>
+          <p class="text-xs text-amber-300">Educate • Empower • Elevate | New Delhi, India</p>
+        </div>
       </div>
-
-      <div class="space-y-2 text-sm">
-        <p class="font-display font-bold text-white">Direct Contact</p>
-        <p>New Delhi, Delhi, India</p>
-        <p>Phone: <a href="tel:+918882794402" class="text-amber-300 hover:underline">+91 8882794402</a> / <a href="tel:+919310273849" class="text-amber-300 hover:underline">+91 9310273849</a></p>
-        <p>Email: <a href="mailto:setuscholarfoundation@gmail.com" class="text-amber-300 hover:underline">setuscholarfoundation@gmail.com</a></p>
+      <div class="text-center sm:text-right text-sm">
+        <p>Official Email: <a href="mailto:setuscholarfoundation@gmail.com" class="text-amber-300 underline">setuscholarfoundation@gmail.com</a></p>
+        <p class="text-xs text-slate-400 mt-1">Exchange rate reference: $1 USD = ₹92.39 INR (Dec 2026)</p>
       </div>
-
-      <div class="space-y-2 text-sm">
-        <p class="font-display font-bold text-white">Legal &amp; Domain</p>
-        <p class="text-stone-400">Official Web Home: setuscholarfoundation.org</p>
-        <p class="text-stone-400">Public Charitable Trust registration &amp; NGO Darpan onboarding in progress.</p>
-      </div>
-    </div>
-
-    <div class="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-2">
-      <p>&copy; 2026 Setu Scholar Foundation. All rights reserved.</p>
-      <p>Empowering Scholars &bull; New Delhi, India</p>
     </div>
   </footer>
 
-  <!-- Interactive Pledge Logic -->
   <script>
-    function updatePledge() {
-      const count = document.getElementById('kitRange').value;
-      const inr = count * 350;
-      const usd = Math.round(inr / 84);
-      document.getElementById('kitCount').innerText = count;
-      document.getElementById('inrEst').innerText = inr.toLocaleString('en-IN');
-      document.getElementById('usdEst').innerText = usd;
+    const USD_TO_INR = 92.39;
+    const amountInput = document.getElementById('amountInr');
+    const usdEqLabel = document.getElementById('usdEquivalent');
+    const typeSelect = document.getElementById('sponsorshipType');
+
+    function updateUsdHint() {
+      const inr = parseFloat(amountInput.value) || 0;
+      const usd = (inr / USD_TO_INR).toFixed(2);
+      usdEqLabel.textContent = `Approx. $${usd} USD (at ₹${USD_TO_INR} / $1)`;
     }
 
-    function selectTier(count, label) {
-      document.getElementById('kitRange').value = count;
-      updatePledge();
-      document.getElementById('kitRange').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    amountInput.addEventListener('input', updateUsdHint);
+
+    function selectSponsorship(tierName, inrAmount) {
+      typeSelect.value = tierName;
+      amountInput.value = inrAmount;
+      updateUsdHint();
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function handlePledgeSubmit(e) {
+    // Forward all visitor sponsorship fields directly to setuscholarfoundation@gmail.com
+    document.getElementById('sponsorshipForm').addEventListener('submit', async function (e) {
       e.preventDefault();
-      const count = document.getElementById('kitRange').value;
-      const name = document.getElementById('donorName').value;
-      const phone = document.getElementById('donorPhone').value;
-      const city = document.getElementById('donorCity').value;
-      const type = document.getElementById('supportType').value;
+      const btn = document.getElementById('submitBtn');
+      const statusBox = document.getElementById('formStatus');
+      const formData = new FormData(this);
 
-      const subject = encodeURIComponent(`Setu Scholar Foundation - ${type} (${count} Scholars) - ${name}`);
-      const body = encodeURIComponent(
-        `Hello Setu Scholar Foundation (Santosh & Shivam),\n\n` +
-        `I would like to support your students:\n` +
-        `- Support Type: ${type}\n` +
-        `- Scholars Impacted: ${count} Students (~₹${(count * 350).toLocaleString('en-IN')} / ~$${Math.round((count * 350) / 84)} USD)\n` +
-        `- Name / Organization: ${name}\n` +
-        `- Phone / WhatsApp: ${phone}\n` +
-        `- City / Country: ${city}\n\n` +
-        `Please share next steps to coordinate.`
-      );
-      window.location.href = `mailto:setuscholarfoundation@gmail.com?subject=${subject}&body=${body}`;
-    }
+      const payload = {
+        _subject: 'New Sponsorship Inquiry - Setu Scholar Foundation',
+        _template: 'table',
+        Sponsor_Name: formData.get('Sponsor_Name'),
+        Email: formData.get('Email'),
+        Phone_WhatsApp: formData.get('Phone_WhatsApp'),
+        City_or_Organization: formData.get('City_or_Organization') || 'Not provided',
+        Sponsorship_Type: formData.get('Sponsorship_Type'),
+        Amount_INR: '₹' + formData.get('Amount_INR'),
+        Message: formData.get('Message') || 'No additional message'
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Sending Details...';
+      statusBox.classList.add('hidden');
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/setuscholarfoundation@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await res.json();
+        if (res.ok && (result.success === 'true' || result.success === true)) {
+          statusBox.className = 'p-4 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200';
+          statusBox.textContent = 'Thank you! All your sponsorship details have been sent to setuscholarfoundation@gmail.com. We will contact you shortly.';
+          statusBox.classList.remove('hidden');
+          this.reset();
+          amountInput.value = 2310;
+          updateUsdHint();
+        } else {
+          throw new Error(result.message || 'Submission could not be completed');
+        }
+      } catch (err) {
+        statusBox.className = 'p-4 rounded-xl text-sm font-medium bg-amber-50 text-amber-900 border border-amber-200';
+        statusBox.textContent = 'If this is the first test submission, please check setuscholarfoundation@gmail.com to activate the form, or email us directly at setuscholarfoundation@gmail.com.';
+        statusBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Sponsorship Details';
+      }
+    });
   </script>
 </body>
 </html>
