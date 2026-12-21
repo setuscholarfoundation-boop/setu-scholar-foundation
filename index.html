@@ -523,7 +523,17 @@
               class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-forest"
             />
           </div>
-
+<!-- 5. Phone Number -->
+<div>
+  <label class="block text-sm font-bold text-navy mb-1.5">5. Phone Number (WhatsApp / Call) *</label>
+  <input
+    type="tel"
+    name="Phone"
+    required
+    placeholder="e.g., +91 98765 43210"
+    class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-forest"
+  />
+</div>
           <button
             type="submit"
             id="submitBtn"
@@ -808,20 +818,6 @@
     });
   </script>
   <!-- Setu Scholar Live Browser Editor & QR Scanner Manager -->
-<div id="setu-owner-bar" class="fixed bottom-4 right-4 z-50 flex flex-wrap items-center gap-2 rounded-2xl bg-slate-900/95 px-4 py-2.5 text-xs font-semibold text-white shadow-2xl border border-slate-700 backdrop-blur">
-  <button id="setu-login-btn" type="button" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-white hover:bg-emerald-500 transition">Owner Edit Login</button>
-  <div id="setu-admin-controls" class="hidden flex flex-wrap items-center gap-2">
-    <span class="text-emerald-400">Owner Active</span>
-    <button id="setu-toggle-edit" type="button" class="rounded-lg bg-amber-500 px-3 py-1.5 text-slate-950 hover:bg-amber-400 transition">Enable Text Editing</button>
-    <label class="cursor-pointer rounded-lg bg-sky-600 px-3 py-1.5 text-white hover:bg-sky-500 transition">
-      Upload QR Scanner
-      <input id="setu-qr-input" type="file" accept="image/*" class="hidden" />
-    </label>
-    <button id="setu-save-btn" type="button" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-white hover:bg-emerald-500 transition">Save Live Changes</button>
-    <button id="setu-logout-btn" type="button" class="rounded-lg bg-slate-700 px-2.5 py-1.5 text-slate-200 hover:bg-slate-600 transition">Logout</button>
-  </div>
-</div>
-
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
   import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
@@ -845,7 +841,60 @@
   let editMode = false;
   let pendingQrDataUrl = null;
 
-  // Tag editable text blocks in order so edits persist reliably
+  // Build floating bar in bottom-left corner with inline styles so it always renders
+  const bar = document.createElement("div");
+  bar.id = "setu-owner-bar";
+  bar.style.cssText = "position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#0f172a;color:#fff;padding:10px 14px;border-radius:14px;border:1px solid #334155;box-shadow:0 12px 30px rgba(0,0,0,0.35);font-family:sans-serif;font-size:12px;font-weight:600;";
+  bar.innerHTML = `
+    <button id="setu-login-btn" type="button" style="background:#059669;color:#fff;border:none;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;">Owner Edit Login</button>
+    <div id="setu-admin-controls" style="display:none;flex-wrap:wrap;align-items:center;gap:8px;">
+      <span style="color:#34d399;">Owner Active</span>
+      <button id="setu-toggle-edit" type="button" style="background:#f59e0b;color:#0f172a;border:none;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;">Enable Text Editing</button>
+      <label style="background:#0284c7;color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;">
+        Upload QR Scanner
+        <input id="setu-qr-input" type="file" accept="image/*" style="display:none;" />
+      </label>
+      <button id="setu-save-btn" type="button" style="background:#059669;color:#fff;border:none;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;">Save Live Changes</button>
+      <button id="setu-logout-btn" type="button" style="background:#334155;color:#e2e8f0;border:none;border-radius:8px;padding:7px 10px;cursor:pointer;font-weight:600;">Logout</button>
+    </div>
+  `;
+  document.body.appendChild(bar);
+
+  const loginBtn = document.getElementById("setu-login-btn");
+  const adminControls = document.getElementById("setu-admin-controls");
+  const toggleEditBtn = document.getElementById("setu-toggle-edit");
+  const qrInput = document.getElementById("setu-qr-input");
+  const saveBtn = document.getElementById("setu-save-btn");
+  const logoutBtn = document.getElementById("setu-logout-btn");
+
+  async function handleOwnerLogin() {
+    try {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ login_hint: OWNER_EMAIL });
+      const res = await signInWithPopup(auth, provider);
+      if (res.user.email !== OWNER_EMAIL) {
+        alert("Only " + OWNER_EMAIL + " can edit this website.");
+        await signOut(auth);
+      }
+    } catch (err) {
+      alert("Sign-in error: " + err.message);
+    }
+  }
+
+  // Override the old footer Owner Edit Login link so it triggers real Google login
+  document.addEventListener("click", (e) => {
+    const target = e.target.closest("a, button");
+    if (target && target.id !== "setu-login-btn" && /owner edit login/i.test(target.textContent || "")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      handleOwnerLogin();
+    }
+  }, true);
+
+  loginBtn.addEventListener("click", handleOwnerLogin);
+  logoutBtn.addEventListener("click", () => signOut(auth));
+
+  // Tag editable text blocks
   const editableNodes = Array.from(document.querySelectorAll("h1, h2, h3, h4, p, li, blockquote, .live-edit"));
   editableNodes.forEach((el, idx) => {
     if (!el.closest("#setu-owner-bar")) el.dataset.liveKey = "node_" + idx;
@@ -857,23 +906,23 @@
     let qrTarget = document.querySelector("#qr-scanner-img, img[alt*='QR' i], img[src*='qr' i]");
     if (!qrTarget) {
       const qrBox = Array.from(document.querySelectorAll("div, section")).find(el =>
-        !el.closest("#setu-owner-bar") && /scan.*qr|upi|payment scanner|instant qr/i.test(el.textContent) && el.offsetHeight < 500
+        !el.closest("#setu-owner-bar") && /scan.*qr|upi|payment scanner|instant qr|scan & donate/i.test(el.textContent) && el.offsetHeight < 600
       );
       if (qrBox) {
         qrTarget = document.createElement("img");
         qrTarget.id = "qr-scanner-img";
         qrTarget.alt = "Setu Scholar Foundation UPI Payment QR Scanner";
-        qrTarget.className = "mx-auto my-4 w-56 h-56 object-contain rounded-xl border border-slate-200 bg-white p-2 shadow";
+        qrTarget.style.cssText = "display:block;margin:16px auto;width:224px;height:224px;object-fit:contain;border-radius:12px;border:1px solid #cbd5e1;background:#fff;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,0.08);";
         qrBox.prepend(qrTarget);
       }
     }
     if (qrTarget) {
       qrTarget.src = dataUrl;
-      qrTarget.classList.remove("hidden");
+      qrTarget.style.display = "block";
     }
   }
 
-  // Load saved live edits for all visitors
+  // Load saved edits for all visitors
   try {
     const snap = await getDoc(liveDocRef);
     if (snap.exists()) {
@@ -890,36 +939,6 @@
     console.warn("Live content load skipped:", e);
   }
 
-  const loginBtn = document.getElementById("setu-login-btn");
-  const adminControls = document.getElementById("setu-admin-controls");
-  const toggleEditBtn = document.getElementById("setu-toggle-edit");
-  const qrInput = document.getElementById("setu-qr-input");
-  const saveBtn = document.getElementById("setu-save-btn");
-  const logoutBtn = document.getElementById("setu-logout-btn");
-
-  onAuthStateChanged(auth, (user) => {
-    if (user && user.email === OWNER_EMAIL) {
-      loginBtn.classList.add("hidden");
-      adminControls.classList.remove("hidden");
-    } else {
-      loginBtn.classList.remove("hidden");
-      adminControls.classList.add("hidden");
-      setEditing(false);
-    }
-  });
-
-  loginBtn.addEventListener("click", async () => {
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ login_hint: OWNER_EMAIL });
-    const res = await signInWithPopup(auth, provider);
-    if (res.user.email !== OWNER_EMAIL) {
-      alert("Only " + OWNER_EMAIL + " can edit this website.");
-      await signOut(auth);
-    }
-  });
-
-  logoutBtn.addEventListener("click", () => signOut(auth));
-
   function setEditing(enabled) {
     editMode = enabled;
     editableNodes.forEach((el) => {
@@ -929,6 +948,17 @@
     });
     toggleEditBtn.textContent = enabled ? "Editing ON (Click Text)" : "Enable Text Editing";
   }
+
+  onAuthStateChanged(auth, (user) => {
+    if (user && user.email === OWNER_EMAIL) {
+      loginBtn.style.display = "none";
+      adminControls.style.display = "flex";
+    } else {
+      loginBtn.style.display = "inline-block";
+      adminControls.style.display = "none";
+      setEditing(false);
+    }
+  });
 
   toggleEditBtn.addEventListener("click", () => setEditing(!editMode));
 
