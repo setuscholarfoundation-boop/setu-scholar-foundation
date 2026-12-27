@@ -1210,7 +1210,7 @@
     }
   });
 </script>
-  <!-- Add-On: Upload Photo Behind "OUR HEART & PURPOSE" Card -->
+ <!-- Self-Healing Add-On: "OUR HEART & PURPOSE" Card & Background Photo Uploader -->
 <script type="module">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
@@ -1231,27 +1231,45 @@
   const db = getFirestore(app);
   const liveDocRef = doc(db, "website", "liveContent");
 
-  // Locate the "OUR HEART & PURPOSE / No desks, no walls" card
-  const quoteEl = Array.from(document.querySelectorAll("p, blockquote, h3, h4, div")).find(
+  // 1. Find existing "OUR HEART & PURPOSE" card or rebuild it next to "The Courage of Our Students"
+  let quoteEl = Array.from(document.querySelectorAll("p, blockquote, h3, h4, div")).find(
     (el) => /no desks,\s*no walls,\s*no excuses/i.test(el.textContent || "") && el.textContent.trim().length < 220
   );
 
   let heartCard = quoteEl ? quoteEl.parentElement : null;
-  while (heartCard && heartCard !== document.body && heartCard.offsetHeight < 220) {
+  while (heartCard && heartCard !== document.body && heartCard.offsetHeight < 200) {
     heartCard = heartCard.parentElement;
   }
 
-  if (heartCard) {
-    if (getComputedStyle(heartCard).position === "static") {
-      heartCard.style.position = "relative";
+  if (!heartCard || heartCard.offsetHeight < 80) {
+    const courageHeading = Array.from(document.querySelectorAll("h1, h2, h3")).find(
+      (el) => /the courage of our students/i.test(el.textContent || "")
+    );
+    if (courageHeading) {
+      let rowContainer = courageHeading.parentElement;
+      while (rowContainer && rowContainer !== document.body && rowContainer.children.length < 2) {
+        rowContainer = rowContainer.parentElement;
+      }
+      if (rowContainer) {
+        const rebuiltCard = document.createElement("div");
+        rebuiltCard.id = "setu-heart-purpose-card";
+        rebuiltCard.style.cssText = "position:relative;min-height:360px;border-radius:24px;overflow:hidden;background:#0f172a;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;box-shadow:0 20px 40px rgba(15,23,42,0.18);";
+        rebuiltCard.innerHTML = `
+          <div style="position:relative;z-index:3;">
+            <span style="display:inline-block;background:#f59e0b;color:#0f172a;font-size:11px;font-weight:800;letter-spacing:0.06em;padding:5px 10px;border-radius:6px;margin-bottom:12px;">OUR HEART &amp; PURPOSE</span>
+            <p style="color:#ffffff;font-size:20px;font-weight:700;line-height:1.4;margin:0;">“No desks, no walls, no excuses—just extraordinary young minds hungry to conquer the world.”</p>
+          </div>
+        `;
+        rowContainer.insertBefore(rebuiltCard, rowContainer.firstChild);
+        heartCard = rebuiltCard;
+      }
     }
-    heartCard.style.overflow = "hidden";
+  }
 
-    // Ensure the quote text stays clearly above the photo
-    if (quoteEl && quoteEl.parentElement) {
-      quoteEl.parentElement.style.position = "relative";
-      quoteEl.parentElement.style.zIndex = "3";
-    }
+  if (heartCard) {
+    if (getComputedStyle(heartCard).position === "static") heartCard.style.position = "relative";
+    heartCard.style.overflow = "hidden";
+    if (!heartCard.style.minHeight) heartCard.style.minHeight = "340px";
 
     const existingImg = heartCard.querySelector("img");
 
@@ -1259,22 +1277,15 @@
       if (!dataUrl) return;
       if (existingImg) {
         existingImg.src = dataUrl;
-        existingImg.style.display = "block";
-        existingImg.style.position = "absolute";
-        existingImg.style.inset = "0";
-        existingImg.style.width = "100%";
-        existingImg.style.height = "100%";
-        existingImg.style.objectFit = "cover";
-        existingImg.style.opacity = "0.55";
-        existingImg.style.zIndex = "1";
+        existingImg.style.cssText = "display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.6;z-index:1;";
       } else {
-        heartCard.style.backgroundImage = `linear-gradient(to top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.35)), url("${dataUrl}")`;
+        heartCard.style.backgroundImage = `linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.25)), url("${dataUrl}")`;
         heartCard.style.backgroundSize = "cover";
         heartCard.style.backgroundPosition = "center";
       }
     }
 
-    // Load saved photo for all visitors
+    // Load saved photo for visitors
     try {
       const snap = await getDoc(liveDocRef);
       if (snap.exists() && snap.data().heartPurposeBg) {
@@ -1284,30 +1295,42 @@
       console.warn("Heart & Purpose photo load skipped:", err);
     }
 
-    // Owner-only upload button on the top-right corner of the card
+    // Shared file picker
     const fileInput = document.createElement("input");
     fileInput.type = "file";
     fileInput.accept = "image/*";
     fileInput.style.display = "none";
     document.body.appendChild(fileInput);
 
-    const uploadBtn = document.createElement("button");
-    uploadBtn.type = "button";
-    uploadBtn.textContent = "Change Background Photo";
-    uploadBtn.style.cssText = "display:none;position:absolute;top:14px;right:14px;z-index:20;background:#059669;color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.4);";
-    uploadBtn.addEventListener("click", (e) => {
+    const openPicker = (e) => {
       e.preventDefault();
       e.stopPropagation();
       fileInput.value = "";
       fileInput.click();
-    });
-    heartCard.appendChild(uploadBtn);
+    };
+
+    // Button 1: On the top-right of the card
+    const cardBtn = document.createElement("button");
+    cardBtn.type = "button";
+    cardBtn.textContent = "Change Background Photo";
+    cardBtn.style.cssText = "display:none;position:absolute;top:14px;right:14px;z-index:20;background:#059669;color:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.4);";
+    cardBtn.addEventListener("click", openPicker);
+    heartCard.appendChild(cardBtn);
+
+    // Button 2: Also inside the bottom-left Owner Bar
+    const barBtn = document.createElement("button");
+    barBtn.type = "button";
+    barBtn.textContent = "Heart & Purpose Pic";
+    barBtn.style.cssText = "display:none;background:#10b981;color:#fff;border:none;border-radius:8px;padding:6px 9px;cursor:pointer;font-weight:700;";
+    barBtn.addEventListener("click", openPicker);
+    const adminControls = document.getElementById("setu-admin-controls");
+    if (adminControls) adminControls.insertBefore(barBtn, adminControls.lastElementChild);
 
     fileInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      uploadBtn.textContent = "Uploading...";
-      uploadBtn.disabled = true;
+      cardBtn.textContent = "Uploading...";
+      barBtn.textContent = "Uploading...";
 
       const reader = new FileReader();
       reader.onload = () => {
@@ -1331,8 +1354,8 @@
           } catch (err) {
             alert("Save failed: " + err.message);
           } finally {
-            uploadBtn.textContent = "Change Background Photo";
-            uploadBtn.disabled = false;
+            cardBtn.textContent = "Change Background Photo";
+            barBtn.textContent = "Heart & Purpose Pic";
           }
         };
         img.src = reader.result;
@@ -1341,7 +1364,9 @@
     });
 
     onAuthStateChanged(auth, (user) => {
-      uploadBtn.style.display = user && user.email === OWNER_EMAIL ? "inline-block" : "none";
+      const show = Boolean(user && user.email === OWNER_EMAIL);
+      cardBtn.style.display = show ? "inline-block" : "none";
+      barBtn.style.display = show ? "inline-block" : "none";
     });
   }
 </script>
