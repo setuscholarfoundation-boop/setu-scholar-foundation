@@ -1210,5 +1210,140 @@
     }
   });
 </script>
+  <!-- Add-On: Upload Photo Behind "OUR HEART & PURPOSE" Card -->
+<script type="module">
+  import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+  const OWNER_EMAIL = "setuscholarfoundation@gmail.com";
+  const firebaseConfig = {
+    apiKey: "AIzaSyCpD7zxb5LJuwylhGsbGu9eABTpo3NsiH8",
+    authDomain: "setu-scholar-live.firebaseapp.com",
+    projectId: "setu-scholar-live",
+    storageBucket: "setu-scholar-live.firebasestorage.app",
+    messagingSenderId: "389276658147",
+    appId: "1:389276658147:web:7a5959616be5dbc09b98d6"
+  };
+
+  const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const liveDocRef = doc(db, "website", "liveContent");
+
+  // Locate the "OUR HEART & PURPOSE / No desks, no walls" card
+  const quoteEl = Array.from(document.querySelectorAll("p, blockquote, h3, h4, div")).find(
+    (el) => /no desks,\s*no walls,\s*no excuses/i.test(el.textContent || "") && el.textContent.trim().length < 220
+  );
+
+  let heartCard = quoteEl ? quoteEl.parentElement : null;
+  while (heartCard && heartCard !== document.body && heartCard.offsetHeight < 220) {
+    heartCard = heartCard.parentElement;
+  }
+
+  if (heartCard) {
+    if (getComputedStyle(heartCard).position === "static") {
+      heartCard.style.position = "relative";
+    }
+    heartCard.style.overflow = "hidden";
+
+    // Ensure the quote text stays clearly above the photo
+    if (quoteEl && quoteEl.parentElement) {
+      quoteEl.parentElement.style.position = "relative";
+      quoteEl.parentElement.style.zIndex = "3";
+    }
+
+    const existingImg = heartCard.querySelector("img");
+
+    function applyHeartPurposePhoto(dataUrl) {
+      if (!dataUrl) return;
+      if (existingImg) {
+        existingImg.src = dataUrl;
+        existingImg.style.display = "block";
+        existingImg.style.position = "absolute";
+        existingImg.style.inset = "0";
+        existingImg.style.width = "100%";
+        existingImg.style.height = "100%";
+        existingImg.style.objectFit = "cover";
+        existingImg.style.opacity = "0.55";
+        existingImg.style.zIndex = "1";
+      } else {
+        heartCard.style.backgroundImage = `linear-gradient(to top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.35)), url("${dataUrl}")`;
+        heartCard.style.backgroundSize = "cover";
+        heartCard.style.backgroundPosition = "center";
+      }
+    }
+
+    // Load saved photo for all visitors
+    try {
+      const snap = await getDoc(liveDocRef);
+      if (snap.exists() && snap.data().heartPurposeBg) {
+        applyHeartPurposePhoto(snap.data().heartPurposeBg);
+      }
+    } catch (err) {
+      console.warn("Heart & Purpose photo load skipped:", err);
+    }
+
+    // Owner-only upload button on the top-right corner of the card
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = "image/*";
+    fileInput.style.display = "none";
+    document.body.appendChild(fileInput);
+
+    const uploadBtn = document.createElement("button");
+    uploadBtn.type = "button";
+    uploadBtn.textContent = "Change Background Photo";
+    uploadBtn.style.cssText = "display:none;position:absolute;top:14px;right:14px;z-index:20;background:#059669;color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.4);";
+    uploadBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      fileInput.value = "";
+      fileInput.click();
+    });
+    heartCard.appendChild(uploadBtn);
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      uploadBtn.textContent = "Uploading...";
+      uploadBtn.disabled = true;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = async () => {
+          const maxSide = 720;
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL("image/jpeg", 0.78);
+
+          applyHeartPurposePhoto(compressed);
+          try {
+            await setDoc(liveDocRef, {
+              heartPurposeBg: compressed,
+              updatedAt: new Date().toISOString()
+            }, { merge: true });
+            alert("Saved! Your 'Our Heart & Purpose' background photo is now live.");
+          } catch (err) {
+            alert("Save failed: " + err.message);
+          } finally {
+            uploadBtn.textContent = "Change Background Photo";
+            uploadBtn.disabled = false;
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      uploadBtn.style.display = user && user.email === OWNER_EMAIL ? "inline-block" : "none";
+    });
+  }
+</script>
 </body>
 </html>
