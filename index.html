@@ -1347,5 +1347,132 @@
     });
   }
 </script>
+  <!-- Direct Background Photo Uploader for "OUR HEART & PURPOSE" -->
+<script type="module">
+  import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+  const OWNER_EMAIL = "setuscholarfoundation@gmail.com";
+  const firebaseConfig = {
+    apiKey: "AIzaSyCpD7zxb5LJuwylhGsbGu9eABTpo3NsiH8",
+    authDomain: "setu-scholar-live.firebaseapp.com",
+    projectId: "setu-scholar-live",
+    storageBucket: "setu-scholar-live.firebasestorage.app",
+    messagingSenderId: "389276658147",
+    appId: "1:389276658147:web:7a5959616be5dbc09b98d6"
+  };
+
+  const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const liveDocRef = doc(db, "website", "liveContent");
+
+  // Grab the exact image inside the dark "OUR HEART & PURPOSE" box
+  const bgImg = document.querySelector('img[alt*="students learning outdoors" i]');
+
+  if (bgImg) {
+    const cardBox = bgImg.parentElement;
+    if (getComputedStyle(cardBox).position === "static") {
+      cardBox.style.position = "relative";
+    }
+
+    function applyPhoto(dataUrl) {
+      if (!dataUrl) return;
+      bgImg.src = dataUrl;
+      bgImg.style.display = "block";
+      bgImg.style.width = "100%";
+      bgImg.style.height = "100%";
+      bgImg.style.objectFit = "cover";
+      bgImg.style.opacity = "0.75";
+    }
+
+    // Load saved photo automatically for all visitors
+    try {
+      const snap = await getDoc(liveDocRef);
+      if (snap.exists() && snap.data().heartPurposeBg) {
+        applyPhoto(snap.data().heartPurposeBg);
+      }
+    } catch (err) {
+      console.warn("Could not load saved photo:", err);
+    }
+
+    // Hidden file input
+    const picker = document.createElement("input");
+    picker.type = "file";
+    picker.accept = "image/*";
+    picker.style.display = "none";
+    document.body.appendChild(picker);
+
+    const openPicker = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      picker.value = "";
+      picker.click();
+    };
+
+    // Upload button in the top-right corner of the dark card
+    const cardBtn = document.createElement("button");
+    cardBtn.type = "button";
+    cardBtn.textContent = "Change Background Photo";
+    cardBtn.style.cssText = "display:none;position:absolute;top:16px;right:16px;z-index:50;background:#059669;color:#fff;border:1px solid rgba(255,255,255,0.35);border-radius:10px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.45);";
+    cardBtn.addEventListener("click", openPicker);
+    cardBox.appendChild(cardBtn);
+
+    // Second upload button inside the bottom-left Owner Bar
+    const barBtn = document.createElement("button");
+    barBtn.type = "button";
+    barBtn.textContent = "Heart & Purpose Pic";
+    barBtn.style.cssText = "display:none;background:#10b981;color:#fff;border:none;border-radius:8px;padding:6px 9px;cursor:pointer;font-weight:700;";
+    barBtn.addEventListener("click", openPicker);
+    const adminControls = document.getElementById("setu-admin-controls");
+    if (adminControls) {
+      adminControls.insertBefore(barBtn, adminControls.lastElementChild);
+    }
+
+    picker.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      cardBtn.textContent = "Uploading...";
+      barBtn.textContent = "Uploading...";
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = async () => {
+          const maxSide = 720;
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL("image/jpeg", 0.78);
+
+          applyPhoto(compressed);
+          try {
+            await setDoc(liveDocRef, {
+              heartPurposeBg: compressed,
+              updatedAt: new Date().toISOString()
+            }, { merge: true });
+            alert("Saved! Your background photo is now live.");
+          } catch (err) {
+            alert("Save failed: " + err.message);
+          } finally {
+            cardBtn.textContent = "Change Background Photo";
+            barBtn.textContent = "Heart & Purpose Pic";
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      const show = Boolean(user && user.email === OWNER_EMAIL);
+      cardBtn.style.display = show ? "inline-block" : "none";
+      barBtn.style.display = show ? "inline-block" : "none";
+    });
+  }
+</script>
 </body>
 </html>
